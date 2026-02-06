@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Ujian HSK4 - 80 Soal Lengkap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --light: #F7FFF7;
+            --dark: #292F36;
+            --success: #06D6A0;
+            --warning: #FFD166;
+            --danger: #EF476F;
+            --drop-zone: #E9F5FF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        .info-panel {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timer-container {
+            background-color: var(--dark);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .timer-warning {
+            animation: pulse 1s infinite;
+            background-color: var(--danger);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            font-weight: bold;
+            color: var(--dark);
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .question-container {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border-left: 8px solid var(--secondary);
+        }
+        
+        .question-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .question-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--accent);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option:hover {
+            border-color: var(--secondary);
+            background-color: rgba(78, 205, 196, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background-color: rgba(255, 107, 107, 0.1);
+            font-weight: bold;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(255, 107, 107, 0.2);
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+        }
+        
+        .option.selected .option-letter {
+            background-color: var(--primary);
+        }
+        
+        /* Drag & Drop Styles */
+        .drag-drop-container {
+            margin-top: 20px;
+        }
+        
+        .drag-instruction {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: rgba(78, 205, 196, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .drag-instruction i {
+            color: var(--secondary);
+        }
+        
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            min-height: 80px;
+        }
+        
+        .word {
+            padding: 12px 18px;
+            background-color: white;
+            border: 2px dashed var(--secondary);
+            border-radius: 8px;
+            cursor: move;
+            user-select: none;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .word:hover {
+            background-color: rgba(78, 205, 196, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .word.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+        
+        .drop-zone {
+            background-color: var(--drop-zone);
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            min-height: 100px;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .drop-zone.active {
+            border-color: var(--secondary);
+            border-style: solid;
+            background-color: rgba(78, 205, 196, 0.1);
+        }
+        
+        .drop-zone.empty::before {
+            content: "Tarik kata-kata ke sini untuk menyusun kalimat";
+            color: #888;
+            font-style: italic;
+            width: 100%;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .dropped-word {
+            padding: 12px 18px;
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dropped-word .remove {
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: 8px;
+            transition: transform 0.2s;
+        }
+        
+        .dropped-word .remove:hover {
+            transform: scale(1.2);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .control-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        
+        .reset-btn {
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            color: #666;
+        }
+        
+        .reset-btn:hover {
+            background-color: #e9ecef;
+            border-color: #bbb;
+        }
+        
+        .check-btn {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .check-btn:hover {
+            background-color: #3db8ad;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .feedback.correct {
+            background-color: rgba(6, 214, 160, 0.1);
+            border-left: 4px solid var(--success);
+            color: #0a5;
+        }
+        
+        .feedback.incorrect {
+            background-color: rgba(239, 71, 111, 0.1);
+            border-left: 4px solid var(--danger);
+            color: #d43c5f;
+        }
+        
+        .grammar-note {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(78, 205, 196, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .reading-passage {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .navigation-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .prev-btn {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            border: 2px solid #ddd;
+        }
+        
+        .prev-btn:hover {
+            background-color: #e9ecef;
+            border-color: #bbb;
+            transform: translateX(-5px);
+        }
+        
+        .next-btn {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .next-btn:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(90deg, var(--danger), #ff8fa3);
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .result-container {
+            display: none;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-pass {
+            background: linear-gradient(135deg, var(--success), #06b68a);
+            color: white;
+        }
+        
+        .score-fail {
+            background: linear-gradient(135deg, var(--danger), #d43c5f);
+            color: white;
+        }
+        
+        .score-text {
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+        
+        .review-section {
+            margin-top: 40px;
+        }
+        
+        .review-question {
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ddd;
+        }
+        
+        .correct-answer {
+            border-left-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.05);
+        }
+        
+        .incorrect-answer {
+            border-left-color: var(--danger);
+            background-color: rgba(239, 71, 111, 0.05);
+        }
+        
+        .answer-indicator {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .correct-indicator {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .incorrect-indicator {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .user-answer {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+        
+        .correct-answer-text {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: rgba(6, 214, 160, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--success);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .info-panel {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-container {
+                padding: 20px;
+            }
+            
+            .word-bank, .drop-zone {
+                padding: 15px;
+            }
+            
+            .word, .dropped-word {
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+            
+            .navigation-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-language"></i> Simulasi Ujian HSK4</h1>
+            <p class="subtitle">80 Soal Lengkap - Waktu 80 Menit - Kelulusan 85%</p>
+            <p class="subtitle">by lcnpalembang-08994477998</p>
+        </header>
+        
+        <div class="info-panel">
+            <div class="instructions">
+                <i class="fas fa-info-circle"></i>
+                <span><strong>Total: 80 soal</strong> | Satu soal per halaman | Gunakan tombol navigasi</span>
+            </div>
+            <div class="timer-container" id="timer">
+                <i class="fas fa-clock"></i>
+                <span id="time">80:00</span>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-text" id="progress-text">Soal 1 dari 80</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 1.25%"></div>
+            </div>
+        </div>
+        
+        <form id="exam-form">
+            <div id="questions-container">
+                <!-- Soal akan di-generate oleh JavaScript -->
+            </div>
+            
+            <div class="navigation-controls">
+                <button type="button" class="nav-btn prev-btn" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Sebelumnya
+                </button>
+                <div>
+                    <button type="button" class="nav-btn submit-btn" id="submit-exam-btn" style="display: none;">
+                        <i class="fas fa-paper-plane"></i> Kirim Jawaban
+                    </button>
+                </div>
+                <button type="button" class="nav-btn next-btn" id="next-btn">
+                    Selanjutnya <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+        
+        <!-- Hasil dan Review -->
+        <div class="result-container" id="result-container">
+            <div class="result-header">
+                <h2 id="result-title">Hasil Simulasi Ujian HSK4</h2>
+                <div class="score-circle" id="score-circle">
+                    <div id="score-percentage">0%</div>
+                    <div class="score-text" id="score-text">Skor</div>
+                </div>
+                <h3 id="result-message"></h3>
+                <p id="score-details"></p>
+            </div>
+            
+            <div class="review-section" id="review-section">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">
+                    <i class="fas fa-chalkboard-teacher"></i> Review Jawaban
+                </h3>
+                <div id="review-questions"></div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="nav-btn next-btn" id="retry-btn" style="padding: 12px 30px;">
+                    <i class="fas fa-redo"></i> Coba Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data soal lengkap untuk 80 soal
+        const examData = {
+            // Bagian 1: 30 soal (1-30)
+            section1: [
+                // Soal 1-10: Pilihan Ganda
+                { type: 'multiple-choice', number: 1, question: '他学习非常努力，______ 这次考试取得了好成绩。', options: ['A. 因为', 'B. 所以', 'C. 但是', 'D. 而且'], correctAnswer: 'B' },
+                { type: 'multiple-choice', number: 2, question: '这个手机软件的功能______强大，______操作起来很简单。', options: ['A. 虽然……但是……', 'B. 只要……就……', 'C. 不但……而且……', 'D. 因为……所以……'], correctAnswer: 'C' },
+                { type: 'multiple-choice', number: 3, question: '______你每天坚持练习，你的汉语水平______一定会提高。', options: ['A. 只有……才……', 'B. 如果……就……', 'C. 尽管……可是……', 'D. 由于……因此……'], correctAnswer: 'B' },
+                { type: 'multiple-choice', number: 4, question: '外面下雨了，______我们决定取消去公园的计划。', options: ['A. 由于', 'B. 因此', 'C. 甚至', 'D. 只要'], correctAnswer: 'B' },
+                { type: 'multiple-choice', number: 5, question: '我找遍了整个房间，______在床底下找到了那本旧书。', options: ['A. 终于', 'B. 刚才', 'C. 总是', 'D. 突然'], correctAnswer: 'A' },
+                { type: 'multiple-choice', number: 6, question: '他对中国历史______感兴趣，______打算明年去西安参观兵马俑。', options: ['A. 不但……而且……', 'B. 虽然……但是……', 'C. 因为……所以……', 'D. 只要……就……'], correctAnswer: 'A' },
+                { type: 'multiple-choice', number: 7, question: '______这部电影的评分很高，______我对它的情节不太满意。', options: ['A. 只要……就……', 'B. 虽然……但是……', 'C. 由于……因此……', 'D. 不但……而且……'], correctAnswer: 'B' },
+                { type: 'multiple-choice', number: 8, question: '这个问题的答案______在书本里能找到，______可以在网上搜索到。', options: ['A. 因为……所以……', 'B. 不但……而且……', 'C. 只有……才……', 'D. 如果……就……'], correctAnswer: 'B' },
+                { type: 'multiple-choice', number: 9, question: '昨晚我睡得太晚了，______今天早上差点儿迟到。', options: ['A. 由于', 'B. 因此', 'C. 甚至', 'D. 尽管'], correctAnswer: 'B' },
+                { type: 'multiple-choice', number: 10, question: '______有足够的资金支持，这个环保项目______有可能成功。', options: ['A. 只要……就……', 'B. 只有……才……', 'C. 虽然……但是……', 'D. 即使……也……'], correctAnswer: 'A' },
+                
+                // Soal 11-20: Susun Kalimat dengan Drag & Drop
+                { type: 'drag-drop', number: 11, words: ["他", "身体", "不舒服", "，", "请假", "了", "所以", "今天", "因为"], correctAnswer: "因为他身体不舒服，所以今天请假了。", grammarNote: "因果关系：因为……所以……" },
+                { type: 'drag-drop', number: 12, words: ["就", "你", "提前", "如果", "通知我", "计划", "有变化"], correctAnswer: "如果计划有变化，你就提前通知我。", grammarNote: "条件关系：如果……就……" },
+                { type: 'drag-drop', number: 13, words: ["这本书", "有趣", "我", "看了", "三遍", "甚至", "非常", "不但", "，", "而且"], correctAnswer: "这本书不但非常有趣，而且我甚至看了三遍。", grammarNote: "递进关系：不但……而且……、甚至……" },
+                { type: 'drag-drop', number: 14, words: ["才", "每天", "练习", "说", "能", "流利地", "只有", "汉语", "你"], correctAnswer: "只有你每天练习说，才能流利地说汉语。", grammarNote: "条件关系：只有……才……" },
+                { type: 'drag-drop', number: 15, words: ["很受欢迎", "价格", "比较贵", "尽管", "可是", "这款新产品", "在年轻人中"], correctAnswer: "尽管这款新产品价格比较贵，可是在年轻人中很受欢迎。", grammarNote: "转折关系：尽管……可是……" },
+                { type: 'drag-drop', number: 16, words: ["由于", "交通堵塞", "，", "我们", "晚了", "半小时", "因此", "到达"], correctAnswer: "由于交通堵塞，因此我们晚了半小时到达。", grammarNote: "因果关系：由于……因此……" },
+                { type: 'drag-drop', number: 17, words: ["愿意帮助我", "朋友们", "我遇到困难时", "总是", "不但", "，", "而且", "给我很多建议", "甚至"], correctAnswer: "我遇到困难时，朋友们不但总是愿意帮助我，而且甚至给我很多建议。", grammarNote: "递进关系：不但……而且……、甚至……" },
+                { type: 'drag-drop', number: 18, words: ["就", "能", "找到", "你", "如果", "使用地图软件", "很容易", "那个地方"], correctAnswer: "如果你使用地图软件，就很容易能找到那个地方。", grammarNote: "条件关系：如果……就……" },
+                { type: 'drag-drop', number: 19, words: ["经验不足", "他", "这个任务", "完成得", "虽然", "，", "但是", "很出色"], correctAnswer: "虽然他经验不足，但是这个任务完成得很出色。", grammarNote: "转折关系：虽然……但是……" },
+                { type: 'drag-drop', number: 20, words: ["天气", "突然", "下雨", "所以", "改变", "我们", "因为", "了", "计划"], correctAnswer: "因为天气突然下雨，所以我们改变了计划。", grammarNote: "因果关系：因为……所以……" },
+                
+                // Soal 21-30: Pemahaman Bacaan
+                { type: 'reading', number: 21, passage: '筷子是东亚文化中最重要的餐具之一，已有三千多年的历史。使用筷子不仅是为了吃饭，更是一种文化的体现。正确的使用方法能体现一个人的教养。', question: '根据短文，筷子：', options: ['A. 只有一千多年历史', 'B. 仅仅是一种吃饭工具', 'C. 也代表了文化', 'D. 在世界各地都很常见'], correctAnswer: 'C' },
+                { type: 'reading', number: 22, passage: '在餐桌上，不能用筷子指着别人，也不能把筷子插在饭里，因为这在一些文化中是不礼貌的行为。', question: '下列哪种行为是礼貌的？', options: ['A. 用筷子指着菜', 'B. 把筷子插在饭上', 'C. 学习正确使用筷子', 'D. 用餐时大声说话'], correctAnswer: 'C' },
+                { type: 'reading', number: 23, passage: '移动支付在中国非常流行。无论是去超市购物，还是在路边买水果，甚至乘坐公交车，人们都可以用手机支付。', question: '移动支付在哪里不常用？', options: ['A. 超市', 'B. 路边水果摊', 'C. 公交车上', 'D. 短文没说'], correctAnswer: 'D' },
+                { type: 'reading', number: 24, passage: '这种方式比现金更方便、更安全，因为它不需要带钱包，也不怕丢钱。对于年轻人来说，移动支付已经成为生活中不可缺少的一部分。', question: '移动支付的好处不包括：', options: ['A. 非常方便', 'B. 比较安全', 'C. 不怕丢手机', 'D. 不用带现金'], correctAnswer: 'C' },
+                { type: 'reading', number: 25, passage: '去年暑假，我和家人一起去云南旅游。我们参观了美丽的丽江古城，也去了神秘的玉龙雪山。那里的风景像画一样，空气非常新鲜。', question: '"我"去年暑假做了什么？', options: ['A. 去云南工作', 'B. 学习少数民族语言', 'C. 和家人去旅游', 'D. 在家画画'], correctAnswer: 'C' },
+                { type: 'reading', number: 26, passage: '最让我难忘的是和当地的少数民族一起跳舞、唱歌。虽然他们的语言我听不懂，但是音乐和笑容让我们成了朋友。', question: '什么让"我"最难忘？', options: ['A. 丽江古城的商店', 'B. 玉龙雪山很高', 'C. 和当地人一起交流', 'D. 云南的食物'], correctAnswer: 'C' },
+                { type: 'reading', number: 27, passage: '"光盘行动"是中国一项提倡节约粮食的活动。"光盘"意思是把盘子里的食物都吃完，一点儿也不浪费。', question: '"光盘行动"主要提倡什么？', options: ['A. 多做饭', 'B. 买漂亮的盘子', 'C. 节约粮食，不浪费', 'D. 只在家里吃饭'], correctAnswer: 'C' },
+                { type: 'reading', number: 28, passage: '这个活动鼓励人们在点菜时少点一些，吃不完就打包带回家。无论是在家里还是在饭店，很多人都开始响应这个行动。', question: '响应"光盘行动"的方法不包括：', options: ['A. 点菜少一些', 'B. 把剩菜打包', 'C. 每次都做新菜', 'D. 尊重农民劳动'], correctAnswer: 'C' },
+                { type: 'reading', number: 29, passage: '李明是一名大学生，他喜欢用手机App学习英语。每天上班的路上，他都会听英语新闻；晚上睡觉前，会用App背单词。', question: '李明什么时候用App背单词？', options: ['A. 上班路上', 'B. 睡觉前', 'C. 吃午饭时', 'D. 工作中'], correctAnswer: 'B' },
+                { type: 'reading', number: 30, passage: '他说："利用碎片时间学习，效果很好。以前觉得学英语很难，现在因为有了这些方便的工具，所以我对学习更有兴趣了。"', question: '为什么李明对学英语更有兴趣了？', options: ['A. 因为工作需要', 'B. 因为有了方便的学习工具', 'C. 因为英语很简单', 'D. 因为他要去国外'], correctAnswer: 'B' }
+            ],
+            
+            // Bagian 2: 30 soal (31-60)
+            section2: [
+                // Soal 31-40: 了、着、过
+                { type: 'drag-drop', number: 31, words: ["我", "吃", "饭", "了"], correctAnswer: "我吃饭了。", grammarNote: "了 (menekankan penyelesaian)" },
+                { type: 'drag-drop', number: 32, words: ["他", "看", "书", "正", "着"], correctAnswer: "他正看着书。", grammarNote: "着 (menekankan kelanjutan)" },
+                { type: 'drag-drop', number: 33, words: ["我", "去", "北京", "过"], correctAnswer: "我去过北京。", grammarNote: "过 (menekankan pengalaman)" },
+                { type: 'drag-drop', number: 34, words: ["雨", "停", "了"], correctAnswer: "雨停了。", grammarNote: "了 (menekankan perubahan)" },
+                { type: 'drag-drop', number: 35, words: ["墙上", "挂", "一幅画", "着"], correctAnswer: "墙上挂着一幅画。", grammarNote: "着 (menekankan keadaan berlangsung)" },
+                { type: 'drag-drop', number: 36, words: ["你", "见", "王老师", "过", "吗", "？"], correctAnswer: "你见过王老师吗？", grammarNote: "过 (menanyakan pengalaman)" },
+                { type: 'drag-drop', number: 37, words: ["电影", "开始", "了", "十分钟"], correctAnswer: "电影开始了十分钟。", grammarNote: "了 (menekankan waktu selesai)" },
+                { type: 'drag-drop', number: 38, words: ["她", "穿", "一件红裙子", "着", "参加晚会"], correctAnswer: "她穿着一件红裙子参加晚会。", grammarNote: "着 (mendeskripsikan keadaan)" },
+                { type: 'drag-drop', number: 39, words: ["我", "没", "听", "这个音乐", "过"], correctAnswer: "我没听过这个音乐。", grammarNote: "过 + 没 (menyangkan pengalaman)" },
+                { type: 'drag-drop', number: 40, words: ["灯", "亮", "着", "整晚"], correctAnswer: "灯亮着整晚。", grammarNote: "着 (keadaan berlangsung)" },
+                
+                // Soal 41-50: 把字句
+                { type: 'drag-drop', number: 41, words: ["请", "把", "门", "关", "上", "。"], correctAnswer: "请把门关上。", grammarNote: "把字句 (menekankan hasil pada objek)" },
+                { type: 'drag-drop', number: 42, words: ["他", "把", "作业", "做", "完", "了", "。"], correctAnswer: "他把作业做完了。", grammarNote: "把字句 + 了" },
+                { type: 'drag-drop', number: 43, words: ["妈妈", "把", "水果", "放", "在桌子上", "了", "。"], correctAnswer: "妈妈把水果放在桌子上了。", grammarNote: "把 + 在" },
+                { type: 'drag-drop', number: 44, words: ["我", "把", "那本书", "送", "给朋友", "了", "。"], correctAnswer: "我把那本书送给朋友了。", grammarNote: "把 + 给" },
+                { type: 'drag-drop', number: 45, words: ["弟弟", "把", "杯子", "打", "破", "了", "。"], correctAnswer: "弟弟把杯子打破了。", grammarNote: "把 + resultative complement" },
+                { type: 'drag-drop', number: 46, words: ["你", "可以", "把", "这些资料", "拿", "到办公室", "吗", "？"], correctAnswer: "你可以把这些资料拿到办公室吗？", grammarNote: "把 + 可以" },
+                { type: 'drag-drop', number: 47, words: ["我们", "应该", "把", "房间", "整理", "干净", "。"], correctAnswer: "我们应该把房间整理干净。", grammarNote: "把 + 应该" },
+                { type: 'drag-drop', number: 48, words: ["她", "把", "老师的电话", "记", "在本子上", "了", "。"], correctAnswer: "她把老师的电话记在本子上了。", grammarNote: "把 + 在" },
+                { type: 'drag-drop', number: 49, words: ["快", "把", "药", "吃", "下去", "！"], correctAnswer: "快把药吃下去！", grammarNote: "把 + imperatif" },
+                { type: 'drag-drop', number: 50, words: ["他", "把", "这篇文章", "翻译", "成英文", "了", "。"], correctAnswer: "他把这篇文章翻译成英文了。", grammarNote: "把 + 成" },
+                
+                // Soal 51-56: 被字句
+                { type: 'drag-drop', number: 51, words: ["杯子", "被", "弟弟", "打", "破", "了", "。"], correctAnswer: "杯子被弟弟打破了。", grammarNote: "被字句 (kalimat pasif)" },
+                { type: 'drag-drop', number: 52, words: ["我的自行车", "被", "人", "骑", "走", "了", "。"], correctAnswer: "我的自行车被人骑走了。", grammarNote: "被 + 人" },
+                { type: 'drag-drop', number: 53, words: ["那本小说", "被", "许多年轻人", "喜欢", "。"], correctAnswer: "那本小说被许多年轻人喜欢。", grammarNote: "被 + 喜欢" },
+                { type: 'drag-drop', number: 54, words: ["消息", "已经", "被", "大家", "知道", "了", "。"], correctAnswer: "消息已经被大家知道了。", grammarNote: "被 + 已经" },
+                { type: 'drag-drop', number: 55, words: ["房间", "被", "妈妈", "打扫", "得干干净净", "。"], correctAnswer: "房间被妈妈打扫得干干净净。", grammarNote: "被 + 得" },
+                { type: 'drag-drop', number: 56, words: ["问题", "终于", "被", "我们", "解决", "了", "。"], correctAnswer: "问题终于被我们解决了。", grammarNote: "被 + 终于" },
+                
+                // Soal 57-60: 对...来说
+                { type: 'drag-drop', number: 57, words: ["对", "留学生", "来说", "汉字", "很", "难", "。"], correctAnswer: "对留学生来说，汉字很难。", grammarNote: "对...来说 (menyatakan sudut pandang)" },
+                { type: 'drag-drop', number: 58, words: ["对", "他", "来说", "这个任务", "不", "太", "难", "。"], correctAnswer: "对他来说，这个任务不太难。", grammarNote: "对...来说 + 不太" },
+                { type: 'drag-drop', number: 59, words: ["对", "老年人", "来说", "学习用智能手机", "有点儿", "困难", "。"], correctAnswer: "对老年人来说，学习用智能手机有点儿困难。", grammarNote: "对...来说 + 有点儿" },
+                { type: 'drag-drop', number: 60, words: ["对", "我", "来说", "早起", "不", "是", "问题", "。"], correctAnswer: "对我来说，早起不是问题。", grammarNote: "对...来说 + 不是" }
+            ],
+            
+            // Bagian 3: 20 soal (61-80)
+            section3: [
+                { type: 'reading', number: 61, passage: '中国的高铁网络是世界上最大的，连接了全国几乎所有的主要城市。高铁不仅速度快，而且非常准时、舒适。以前从北京到上海需要十多个小时，现在乘坐高铁只要四个半小时。', question: '中国的高铁有什么特点？', options: ['A. 速度慢但便宜', 'B. 网络最大，速度快，准时', 'C. 只连接几个大城市', 'D. 主要用于货运'], correctAnswer: 'B' },
+                { type: 'reading', number: 62, passage: '高铁的出现改变了中国人的出行方式，许多人周末可以选择去更远的城市旅游或探望家人。同时，高铁也促进了沿线城市的经济发展。', question: '高铁带来了什么影响？', options: ['A. 增加了出行时间', 'B. 改变了出行方式，促进了经济', 'C. 让人们更少旅行', 'D. 只对商务人士有帮助'], correctAnswer: 'B' },
+                { type: 'reading', number: 63, passage: '在中国，无论是城市还是农村的公园或广场上，经常能看到一群中老年人在跳广场舞。他们跟着音乐节奏跳舞，动作简单，主要目的是锻炼身体和放松心情。', question: '跳广场舞的主要是什么人？', options: ['A. 年轻人', 'B. 中老年人', 'C. 小孩子', 'D. 外国人'], correctAnswer: 'B' },
+                { type: 'reading', number: 64, passage: '广场舞已经成为中国中老年人社交和娱乐的重要方式。虽然有时音乐声音太大会影响附近居民，但越来越多的年轻人也开始理解并支持父母们的这一爱好。', question: '关于广场舞，下列哪项正确？', options: ['A. 动作非常复杂', 'B. 只在农村流行', 'C. 是一种社交和锻炼方式', 'D. 所有年轻人都反对'], correctAnswer: 'C' },
+                { type: 'reading', number: 65, passage: '上学期，学校举办了一场中文演讲比赛。我的中文老师鼓励我参加。虽然我很紧张，因为这是我第一次在那么多人面前说中文，但我还是准备了很久。', question: '演讲前，"我"的心情怎么样？', options: ['A. 兴奋', 'B. 轻松', 'C. 紧张', 'D. 生气'], correctAnswer: 'C' },
+                { type: 'reading', number: 66, passage: '比赛那天，我看到台下很多观众，心跳得很快。但是当我开始演讲，看到老师鼓励的微笑时，我慢慢放松了。最后，我得到了第三名。', question: '什么帮助"我"放松下来？', options: ['A. 观众的掌声', 'B. 得到第一名', 'C. 看到老师的微笑', 'D. 演讲题目很简单'], correctAnswer: 'C' },
+                { type: 'reading', number: 67, passage: '为了方便市民阅读，我们城市推出了"移动图书馆"——一辆装满图书的大巴士。它每周会停在不同的社区，人们可以上车借书、还书，就像在真正的图书馆一样。', question: '"移动图书馆"是什么？', options: ['A. 一个手机App', 'B. 一辆图书巴士', 'C. 新建的图书馆大楼', 'D. 一个读书俱乐部'], correctAnswer: 'B' },
+                { type: 'reading', number: 68, passage: '车上还有Wi-Fi和电子阅读器。这个服务特别受到老人和孩子的欢迎，因为他们去市中心的图书馆不太方便。移动图书馆让阅读离人们更近了。', question: '谁最喜欢这个服务？', options: ['A. 上班族', 'B. 老人和孩子', 'C. 只有学生', 'D. 外国人'], correctAnswer: 'B' },
+                { type: 'reading', number: 69, passage: '上周末，我参加了一个"远离手机24小时"的活动。我们不能使用手机、电脑等任何电子设备。一开始我觉得很无聊，不知道做什么。', question: '参加活动时，"我"不能用什么？', options: ['A. 书', 'B. 筷子', 'C. 手机和电脑', 'D. 自行车'], correctAnswer: 'C' },
+                { type: 'reading', number: 70, passage: '后来，我和朋友一起做饭、聊天、看书、散步。我发现，没有手机，我们之间的谈话更深了，我也注意到了平时忽略的风景。这一天过得很慢，但很充实。', question: '没有手机的一天，让"我"有什么发现？', options: ['A. 生活很无聊', 'B. 朋友变少了', 'C. 交流更深，注意到了更多', 'D. 时间过得更快了'], correctAnswer: 'C' },
+                { type: 'reading', number: 71, passage: '共享单车在中国很多城市都很流行。人们可以用手机扫码，然后骑走，到达目的地后停在路边。这种方式既方便又环保，解决了"最后一公里"的出行问题。', question: '共享单车怎么使用？', options: ['A. 用现金支付', 'B. 用手机扫码', 'C. 只能在固定地点还车', 'D. 必须办卡'], correctAnswer: 'B' },
+                { type: 'reading', number: 72, passage: '春节是中国最重要的传统节日。每到春节，人们无论多远都会回家与家人团聚，一起吃年夜饭，看春节联欢晚会，放鞭炮庆祝新年的到来。', question: '春节时人们通常会做什么？', options: ['A. 去国外旅游', 'B. 加班工作', 'C. 与家人团聚', 'D. 独自在家'], correctAnswer: 'C' },
+                { type: 'reading', number: 73, passage: '学习汉语对外国人来说既有挑战也有乐趣。汉字的书写和发音都不容易，但了解中国文化、能与中国朋友交流让学习变得更有意义。', question: '学习汉语对外国人来说怎么样？', options: ['A. 非常容易', 'B. 既有挑战也有乐趣', 'C. 完全没有意义', 'D. 只需要学习发音'], correctAnswer: 'B' },
+                { type: 'reading', number: 74, passage: '为了保护环境，越来越多的人开始使用环保袋代替塑料袋，乘坐公共交通代替开车，节约用水用电。这些小小的改变对地球的未来很重要。', question: '下列哪项不是保护环境的行为？', options: ['A. 使用环保袋', 'B. 乘坐公共交通', 'C. 节约用水', 'D. 经常开私家车'], correctAnswer: 'D' },
+                { type: 'reading', number: 75, passage: '去年夏天，我第一次去长城。站在长城上，我被它的雄伟壮观深深吸引。虽然爬长城很累，但看到如此美丽的风景，我觉得一切都值得。', question: '"我"对长城的感受是什么？', options: ['A. 被它的雄伟壮观吸引', 'B. 觉得它很普通', 'C. 不喜欢爬长城', 'D. 觉得不值得去'], correctAnswer: 'A' },
+                { type: 'reading', number: 76, passage: '在线学习已经成为现代教育的重要部分。学生可以通过网络课程学习各种知识，与老师同学在线交流。这种方式打破了时间和空间的限制。', question: '在线学习的好处是什么？', options: ['A. 打破了时间和空间的限制', 'B. 只能学习一种知识', 'C. 不能与老师交流', 'D. 比传统学习效果差'], correctAnswer: 'A' },
+                { type: 'reading', number: 77, passage: '中国茶文化历史悠久。喝茶不仅是为了解渴，更是一种艺术和修养。不同的茶有不同的泡法，品茶时需要静心感受茶的香气和味道。', question: '关于中国茶文化，下列哪项正确？', options: ['A. 只有解渴的作用', 'B. 历史很短', 'C. 是一种艺术和修养', 'D. 所有茶泡法都一样'], correctAnswer: 'C' },
+                { type: 'reading', number: 78, passage: '随着科技的发展，人工智能开始进入我们的生活。智能手机助手、自动驾驶汽车、智能家居等让生活更加方便，但也带来了一些新的问题和挑战。', question: '人工智能给生活带来了什么？', options: ['A. 只有问题没有好处', 'B. 让生活更加方便', 'C. 完全取代人类工作', 'D. 没有任何影响'], correctAnswer: 'B' },
+                { type: 'reading', number: 79, passage: '志愿者活动在社会中起着重要作用。许多人利用业余时间参加各种志愿者活动，帮助需要帮助的人，让社会更加温暖和谐。', question: '志愿者活动有什么作用？', options: ['A. 浪费时间和精力', 'B. 让社会更加温暖和谐', 'C. 只有年轻人才参加', 'D. 没有任何意义'], correctAnswer: 'B' },
+                { type: 'reading', number: 80, passage: '健康的生活习惯对每个人都很重要。均衡饮食、适量运动、充足睡眠、保持好心情是保持健康的几个关键因素。', question: '下列哪项不是健康的生活习惯？', options: ['A. 均衡饮食', 'B. 适量运动', 'C. 经常熬夜', 'D. 保持好心情'], correctAnswer: 'C' }
+            ]
+        };
+
+        // Gabungkan semua soal menjadi satu array
+        const allQuestions = [
+            ...examData.section1,
+            ...examData.section2,
+            ...examData.section3
+        ].sort((a, b) => a.number - b.number);
+
+        // Timer 80 menit (4800 detik)
+        let timeLeft = 80 * 60; // 80 menit dalam detik
+        let timerInterval;
+        let currentQuestion = 1;
+        const totalQuestions = allQuestions.length;
+        
+        // Format waktu
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // Update timer
+        function updateTimer() {
+            const timerElement = document.getElementById('time');
+            const timerContainer = document.getElementById('timer');
+            
+            timeLeft--;
+            timerElement.textContent = formatTime(timeLeft);
+            
+            // Peringatan waktu kurang dari 10 menit
+            if (timeLeft <= 10 * 60 && timeLeft > 5 * 60) {
+                timerContainer.style.backgroundColor = 'var(--warning)';
+                timerContainer.style.color = 'var(--dark)';
+            } 
+            // Peringatan waktu kurang dari 5 menit
+            else if (timeLeft <= 5 * 60 && timeLeft > 0) {
+                timerContainer.classList.add('timer-warning');
+                timerContainer.style.backgroundColor = 'var(--danger)';
+            }
+            
+            // Waktu habis
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerElement.textContent = "00:00";
+                submitExam();
+            }
+        }
+        
+        // Mulai timer
+        function startTimer() {
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+        
+        // Render semua soal
+        function renderAllQuestions() {
+            const container = document.getElementById('questions-container');
+            
+            allQuestions.forEach(question => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                questionDiv.id = `question-${question.number}`;
+                
+                // Tentukan tipe soal untuk ditampilkan
+                let typeText = '';
+                if (question.type === 'multiple-choice') typeText = 'Pilihan Ganda';
+                else if (question.type === 'drag-drop') typeText = 'Susun Kalimat';
+                else if (question.type === 'reading') typeText = 'Pemahaman Bacaan';
+                
+                let content = `
+                    <div class="question-header">
+                        <div class="question-number">${question.number}</div>
+                        <div>
+                            <h3>Soal ${question.number}</h3>
+                            <span class="question-type">${typeText}</span>
+                        </div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                `;
+                
+                if (question.type === 'multiple-choice') {
+                    content += `<div class="options">`;
+                    question.options.forEach(option => {
+                        const letter = option.charAt(0);
+                        const text = option.substring(3);
+                        content += `
+                            <div class="option" data-question="${question.number}" data-value="${letter}">
+                                <div class="option-letter">${letter}</div>
+                                <div>${text}</div>
+                            </div>
+                        `;
+                    });
+                    content += `</div>`;
+                } else if (question.type === 'drag-drop') {
+                    // Acak urutan kata
+                    const shuffledWords = [...question.words].sort(() => Math.random() - 0.5);
+                    
+                    content += `
+                        <div class="drag-drop-container">
+                            <div class="drag-instruction">
+                                <i class="fas fa-hand-point-up"></i> Tarik kata-kata dari bank kata ke area hijau di bawah untuk menyusun kalimat
+                            </div>
+                            
+                            <div class="word-bank" id="word-bank-${question.number}">
+                                ${shuffledWords.map(word => `<div class="word" draggable="true" data-word="${word}">${word}</div>`).join('')}
+                            </div>
+                            
+                            <div class="drop-zone" id="drop-zone-${question.number}">
+                                <!-- Area untuk menempatkan kata-kata -->
+                            </div>
+                            
+                            <div class="controls">
+                                <button type="button" class="control-btn reset-btn" data-reset="${question.number}">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                                <button type="button" class="control-btn check-btn" data-check="${question.number}">
+                                    <i class="fas fa-check"></i> Cek Jawaban
+                                </button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback-${question.number}"></div>
+                        </div>
+                        
+                        <div class="grammar-note">
+                            <strong>Catatan:</strong> ${question.grammarNote}
+                        </div>
+                    `;
+                } else if (question.type === 'reading') {
+                    content += `
+                        <div class="reading-passage">
+                            ${question.passage}
+                        </div>
+                        <div class="options">
+                            ${question.options.map(option => {
+                                const letter = option.charAt(0);
+                                const text = option.substring(3);
+                                return `
+                                    <div class="option" data-question="${question.number}" data-value="${letter}">
+                                        <div class="option-letter">${letter}</div>
+                                        <div>${text}</div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                }
+                
+                questionDiv.innerHTML = content;
+                container.appendChild(questionDiv);
+            });
+        }
+        
+        // Tampilkan soal tertentu
+        function showQuestion(questionNumber) {
+            // Sembunyikan semua soal
+            document.querySelectorAll('.question-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            // Tampilkan soal yang diminta
+            const questionElement = document.getElementById(`question-${questionNumber}`);
+            if (questionElement) {
+                questionElement.classList.add('active');
+            }
+            
+            // Update tombol navigasi
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-exam-btn');
+            
+            if (questionNumber === 1) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'flex';
+            }
+            
+            if (questionNumber === totalQuestions) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'flex';
+            } else {
+                nextBtn.style.display = 'flex';
+                submitBtn.style.display = 'none';
+            }
+            
+            // Update progress
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.getElementById('progress-text');
+            const progressPercent = (questionNumber / totalQuestions) * 100;
+            
+            progressFill.style.width = `${progressPercent}%`;
+            progressText.textContent = `Soal ${questionNumber} dari ${totalQuestions}`;
+            
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Setup drag & drop
+        function initializeDragDrop() {
+            let draggedWord = null;
+            
+            function handleDragStart(e) {
+                draggedWord = this;
+                this.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', this.dataset.word);
+            }
+            
+            function handleDragEnd() {
+                this.classList.remove('dragging');
+                draggedWord = null;
+            }
+            
+            function handleDragOver(e) {
+                e.preventDefault();
+                return false;
+            }
+            
+            function handleDragEnter(e) {
+                e.preventDefault();
+                this.classList.add('active');
+            }
+            
+            function handleDragLeave() {
+                this.classList.remove('active');
+            }
+            
+            function handleDrop(e) {
+                e.preventDefault();
+                this.classList.remove('active');
+                
+                // Dapatkan kata yang ditarik
+                const word = draggedWord.dataset.word;
+                
+                // Buat elemen untuk kata yang di-drop
+                const droppedWord = document.createElement('div');
+                droppedWord.className = 'dropped-word';
+                droppedWord.textContent = word;
+                droppedWord.dataset.word = word;
+                
+                // Tambahkan tombol hapus
+                const removeBtn = document.createElement('span');
+                removeBtn.className = 'remove';
+                removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                removeBtn.addEventListener('click', function() {
+                    // Kembalikan kata ke word bank
+                    const questionId = this.closest('.question-container').id.split('-')[1];
+                    const wordBank = document.getElementById(`word-bank-${questionId}`);
+                    const wordElement = document.createElement('div');
+                    wordElement.className = 'word';
+                    wordElement.textContent = this.parentElement.dataset.word;
+                    wordElement.draggable = true;
+                    wordElement.dataset.word = this.parentElement.dataset.word;
+                    
+                    wordElement.addEventListener('dragstart', handleDragStart);
+                    wordElement.addEventListener('dragend', handleDragEnd);
+                    
+                    wordBank.appendChild(wordElement);
+                    
+                    // Hapus dari drop zone
+                    this.parentElement.remove();
+                    
+                    // Update tampilan drop zone
+                    updateDropZoneAppearance(this.closest('.drop-zone'));
+                });
+                
+                droppedWord.appendChild(removeBtn);
+                
+                // Tambahkan ke drop zone
+                this.appendChild(droppedWord);
+                
+                // Hapus dari word bank
+                draggedWord.remove();
+                
+                // Update tampilan drop zone
+                updateDropZoneAppearance(this);
+                
+                return false;
+            }
+            
+            function updateDropZoneAppearance(dropZone) {
+                if (dropZone.children.length === 0) {
+                    dropZone.classList.add('empty');
+                } else {
+                    dropZone.classList.remove('empty');
+                }
+            }
+            
+            // Setup event listeners untuk semua word dan drop zone
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.classList.contains('word')) {
+                    handleDragStart.call(e.target, e);
+                }
+            });
+            
+            document.addEventListener('dragend', function(e) {
+                if (e.target.classList.contains('word')) {
+                    handleDragEnd.call(e.target, e);
+                }
+            });
+            
+            document.addEventListener('dragover', function(e) {
+                if (e.target.classList.contains('drop-zone')) {
+                    handleDragOver.call(e.target, e);
+                }
+            });
+            
+            document.addEventListener('dragenter', function(e) {
+                if (e.target.classList.contains('drop-zone')) {
+                    handleDragEnter.call(e.target, e);
+                }
+            });
+            
+            document.addEventListener('dragleave', function(e) {
+                if (e.target.classList.contains('drop-zone')) {
+                    handleDragLeave.call(e.target, e);
+                }
+            });
+            
+            document.addEventListener('drop', function(e) {
+                if (e.target.classList.contains('drop-zone')) {
+                    handleDrop.call(e.target, e);
+                }
+            });
+            
+            // Setup tombol reset dan cek
+            document.addEventListener('click', function(e) {
+                // Tombol reset
+                if (e.target.closest('.reset-btn')) {
+                    const questionId = e.target.closest('.reset-btn').dataset.reset;
+                    resetQuestion(questionId);
+                }
+                
+                // Tombol cek
+                if (e.target.closest('.check-btn')) {
+                    const questionId = e.target.closest('.check-btn').dataset.check;
+                    checkAnswer(questionId);
+                }
+            });
+            
+            function findQuestionData(questionId) {
+                return allQuestions.find(q => q.number == questionId);
+            }
+            
+            function resetQuestion(questionId) {
+                const questionData = findQuestionData(questionId);
+                if (!questionData) return;
+
+                const wordBank = document.getElementById(`word-bank-${questionId}`);
+                const dropZone = document.getElementById(`drop-zone-${questionId}`);
+                const feedback = document.getElementById(`feedback-${questionId}`);
+
+                // Hapus semua kata dari drop zone
+                while (dropZone.firstChild) {
+                    dropZone.removeChild(dropZone.firstChild);
+                }
+
+                // Hapus semua kata dari word bank
+                while (wordBank.firstChild) {
+                    wordBank.removeChild(wordBank.firstChild);
+                }
+
+                // Sembunyikan feedback
+                feedback.style.display = 'none';
+
+                // Isi ulang word bank dengan kata-kata acak
+                const shuffledWords = [...questionData.words].sort(() => Math.random() - 0.5);
+
+                shuffledWords.forEach(word => {
+                    const wordElement = document.createElement('div');
+                    wordElement.className = 'word';
+                    wordElement.textContent = word;
+                    wordElement.draggable = true;
+                    wordElement.dataset.word = word;
+
+                    wordElement.addEventListener('dragstart', handleDragStart);
+                    wordElement.addEventListener('dragend', handleDragEnd);
+
+                    wordBank.appendChild(wordElement);
+                });
+
+                // Update tampilan drop zone
+                updateDropZoneAppearance(dropZone);
+            }
+            
+            function checkAnswer(questionId) {
+                const dropZone = document.getElementById(`drop-zone-${questionId}`);
+                const feedback = document.getElementById(`feedback-${questionId}`);
+
+                // Kumpulkan kata-kata dari drop zone
+                const words = Array.from(dropZone.querySelectorAll('.dropped-word'))
+                    .map(el => el.dataset.word);
+
+                const userAnswer = words.join('');
+                const questionData = findQuestionData(questionId);
+                if (!questionData) return;
+
+                const correctAnswer = questionData.correctAnswer.replace(/[。，\s]/g, '');
+
+                // Normalisasi jawaban user (hapus spasi dan tanda baca)
+                const normalizedUserAnswer = userAnswer.replace(/[。，\s]/g, '');
+
+                // Periksa apakah jawaban benar
+                const isCorrect = normalizedUserAnswer === correctAnswer;
+
+                // Tampilkan feedback
+                feedback.textContent = isCorrect 
+                    ? `✓ Benar! Kalimat yang benar: "${questionData.correctAnswer}"`
+                    : `✗ Belum tepat. Kalimat yang benar: "${questionData.correctAnswer}"`;
+
+                feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                feedback.style.display = 'block';
+
+                // Scroll ke feedback
+                feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+        
+        // Setup pilihan ganda
+        function setupOptionSelection() {
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.option')) {
+                    const option = e.target.closest('.option');
+                    const questionNum = option.getAttribute('data-question');
+                    const value = option.getAttribute('data-value');
+                    
+                    // Hapus pilihan sebelumnya untuk soal yang sama
+                    document.querySelectorAll(`#question-${questionNum} .option`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Tandai pilihan saat ini
+                    option.classList.add('selected');
+                }
+            });
+        }
+        
+        // Setup navigasi
+        function setupNavigation() {
+            document.getElementById('prev-btn').addEventListener('click', function() {
+                if (currentQuestion > 1) {
+                    currentQuestion--;
+                    showQuestion(currentQuestion);
+                }
+            });
+            
+            document.getElementById('next-btn').addEventListener('click', function() {
+                if (currentQuestion < totalQuestions) {
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                }
+            });
+            
+            document.getElementById('submit-exam-btn').addEventListener('click', function() {
+                if (confirm("Apakah Anda yakin ingin mengirim jawaban? Setelah dikirim, Anda tidak dapat mengubah jawaban.")) {
+                    submitExam();
+                }
+            });
+        }
+        
+        // Kumpulkan semua jawaban
+        function collectAllAnswers() {
+            const userAnswers = {};
+            
+            // Kumpulkan jawaban pilihan ganda
+            document.querySelectorAll('.option.selected').forEach(selected => {
+                const questionNum = selected.getAttribute('data-question');
+                const value = selected.getAttribute('data-value');
+                userAnswers[questionNum] = value;
+            });
+            
+            // Kumpulkan jawaban drag & drop
+            for (let i = 1; i <= totalQuestions; i++) {
+                const dropZone = document.getElementById(`drop-zone-${i}`);
+                if (dropZone) {
+                    const words = Array.from(dropZone.querySelectorAll('.dropped-word'))
+                        .map(el => el.dataset.word)
+                        .join('');
+                    
+                    userAnswers[i] = words;
+                }
+            }
+            
+            return userAnswers;
+        }
+        
+        // Submit ujian
+        function submitExam() {
+            clearInterval(timerInterval);
+            
+            const userAnswers = collectAllAnswers();
+            let score = 0;
+            const results = [];
+            
+            // Hitung skor
+            for (let i = 1; i <= totalQuestions; i++) {
+                const userAnswer = userAnswers[i];
+                const questionData = allQuestions.find(q => q.number == i);
+                
+                let isCorrect = false;
+                
+                if (questionData) {
+                    const correctAnswer = questionData.correctAnswer;
+                    
+                    // Untuk soal pilihan ganda (jawaban 1 huruf)
+                    if (correctAnswer.length === 1) {
+                        isCorrect = userAnswer === correctAnswer;
+                    } 
+                    // Untuk soal drag & drop
+                    else if (correctAnswer.length > 1) {
+                        // Normalisasi jawaban: hapus spasi berlebih, tanda baca
+                        const normalize = (str) => str ? str.replace(/[。，\s]/g, '') : '';
+                        const normalizedUser = normalize(userAnswer || '');
+                        const normalizedCorrect = normalize(correctAnswer);
+                        
+                        isCorrect = normalizedUser === normalizedCorrect;
+                    }
+                }
+                
+                if (isCorrect) {
+                    score++;
+                }
+                
+                // Simpan hasil per soal
+                results.push({
+                    number: i,
+                    userAnswer: userAnswer || "(Tidak dijawab)",
+                    correctAnswer: questionData ? questionData.correctAnswer : "(Tidak tersedia)",
+                    isCorrect: isCorrect
+                });
+            }
+            
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const passThreshold = 85; // 85%
+            const isPassed = percentage >= passThreshold;
+            
+            // Tampilkan hasil
+            displayResults(score, totalQuestions, percentage, isPassed, results);
+        }
+        
+        // Tampilkan hasil
+        function displayResults(score, total, percentage, isPassed, results) {
+            const form = document.getElementById('exam-form');
+            const resultContainer = document.getElementById('result-container');
+            const scoreCircle = document.getElementById('score-circle');
+            const scorePercentage = document.getElementById('score-percentage');
+            const scoreText = document.getElementById('score-text');
+            const resultMessage = document.getElementById('result-message');
+            const scoreDetails = document.getElementById('score-details');
+            const resultTitle = document.getElementById('result-title');
+            const reviewSection = document.getElementById('review-section');
+            const reviewQuestions = document.getElementById('review-questions');
+            
+            // Sembunyikan form, tampilkan hasil
+            form.style.display = 'none';
+            resultContainer.style.display = 'block';
+            
+            // Atur tampilan berdasarkan kelulusan
+            if (isPassed) {
+                scoreCircle.className = 'score-circle score-pass';
+                resultTitle.innerHTML = `<i class="fas fa-trophy"></i> Selamat! Anda Lulus Ujian`;
+                resultMessage.textContent = `Anda berhasil mencapai skor ${percentage}%, melebihi batas kelulusan 85%.`;
+                resultMessage.style.color = 'var(--success)';
+                
+                // Tampilkan review jawaban untuk yang lulus
+                reviewSection.style.display = 'block';
+                displayReview(results, reviewQuestions);
+            } else {
+                scoreCircle.className = 'score-circle score-fail';
+                resultTitle.innerHTML = `<i class="fas fa-redo"></i> Maaf, Anda Belum Lulus`;
+                resultMessage.textContent = `Skor Anda ${percentage}%, di bawah batas kelulusan 85%. Silakan pelajari kembali materinya.`;
+                resultMessage.style.color = 'var(--danger)';
+                reviewSection.style.display = 'none';
+            }
+            
+            scorePercentage.textContent = `${percentage}%`;
+            scoreText.textContent = `${score} / ${total}`;
+            scoreDetails.textContent = `Jawaban benar: ${score} dari ${total} soal`;
+            
+            // Scroll ke hasil
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Tampilkan review jawaban
+        function displayReview(results, container) {
+            container.innerHTML = '';
+            
+            results.forEach(result => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = `review-question ${result.isCorrect ? 'correct-answer' : 'incorrect-answer'}`;
+                
+                const indicator = result.isCorrect ? 
+                    `<span class="answer-indicator correct-indicator"><i class="fas fa-check"></i> Benar</span>` : 
+                    `<span class="answer-indicator incorrect-indicator"><i class="fas fa-times"></i> Salah</span>`;
+                
+                let questionContent = '';
+                const questionData = allQuestions.find(q => q.number == result.number);
+                
+                if (questionData) {
+                    if (questionData.type === 'multiple-choice') {
+                        questionContent = `Pilihan Ganda - Soal ${result.number}`;
+                    } else if (questionData.type === 'drag-drop') {
+                        questionContent = `Susun Kalimat - Soal ${result.number}`;
+                    } else if (questionData.type === 'reading') {
+                        questionContent = `Pemahaman Bacaan - Soal ${result.number}`;
+                    }
+                }
+                
+                reviewItem.innerHTML = `
+                    <div style="margin-bottom: 10px;">
+                        ${indicator}
+                        <strong>${questionContent}</strong>
+                    </div>
+                    <div class="user-answer">
+                        <strong>Jawaban Anda:</strong> ${result.userAnswer}
+                    </div>
+                    ${!result.isCorrect ? `
+                    <div class="correct-answer-text">
+                        <strong>Jawaban Benar:</strong> ${result.correctAnswer}
+                    </div>
+                    ` : ''}
+                `;
+                
+                container.appendChild(reviewItem);
+            });
+        }
+        
+        // Coba lagi
+        document.getElementById('retry-btn').addEventListener('click', function() {
+            location.reload();
+        });
+        
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('load', function() {
+            // Generate semua soal
+            renderAllQuestions();
+            
+            // Setup interaksi
+            setupOptionSelection();
+            initializeDragDrop();
+            setupNavigation();
+            
+            // Tampilkan soal pertama
+            showQuestion(1);
+            
+            // Mulai timer
+            startTimer();
+        });
+    </script>
+</body>
+</html>
